@@ -7,22 +7,21 @@
 
 #include <string>
 #include <map>
+#include "Inventory.h"
 
 
 class StoreInventory {
-private:
+    //private values
     double money;
-    std::map<std::string, int> items;
     std::map<std::string, double> prices;
-
 public:
     // Constructor
     StoreInventory(double startingMoney);
 
-    // Member functions
+    // public member functions
     void displayStore() const;
-    bool buyItem(const std::string& itemName, int quantity);
-    void displaySummary() const;
+    bool buyItem(const std::string& itemName, int quantity, Inventory& wagon);
+    void displaySummary(const Inventory& wagon) const;
 };
 
 #endif // STORE_INVENTORY_H

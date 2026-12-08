@@ -13,9 +13,6 @@ StoreInventory::StoreInventory(double startingMoney) : money(startingMoney) {
     prices["Clothing"] = 10.00;
     prices["Ammunition (box)"] = 2.00;
 
-    for (const auto& pair : prices) {
-        items[pair.first] = 0;
-    }
 }
 
 // Display store items and prices
@@ -34,28 +31,25 @@ void StoreInventory::displayStore() const {
 }
 
 // Handle purchasing logic
-bool StoreInventory::buyItem(const std::string& itemName, int quantity) {
+bool StoreInventory::buyItem(const std::string& itemName, int quantity, Inventory& wagon) {
     if (prices.find(itemName) == prices.end()) return false;
 
     double totalCost = prices[itemName] * quantity;
+
     if (totalCost > money) {
         std::cout << "\n[!] You don't have enough money for that many " << itemName << "!\n";
         return false;
     }
 
     money -= totalCost;
-    items[itemName] += quantity;
+    wagon.addItem(itemName, quantity); // <-- Calls Inventory::addItem here!
     std::cout << "\n[+] Successfully bought " << quantity << " " << itemName << "!\n";
     return true;
 }
 
 // Display final summary before leaving the store
-void StoreInventory::displaySummary() const {
-    std::cout << "\n=== FINAL INVENTORY & BUDGET ===\n";
+void StoreInventory::displaySummary(const Inventory& wagon) const {
+    std::cout << "\n=== FINAL BUDGET & WAGON INVENTORY ===\n";
     std::cout << "Remaining Money: $" << std::fixed << std::setprecision(2) << money << "\n";
-    std::cout << "Purchased Items:\n";
-    for (const auto& pair : items) {
-        std::cout << " - " << pair.first << ": " << pair.second << "\n";
-    }
-    std::cout << "================================\n";
+    wagon.displayInventory();
 }

@@ -4,19 +4,21 @@
 
 #include <iostream>
 #include "StoreInventory.h"
+#include "Inventory.h"
+#include "Journey.h"
+#include "EventManager.h"
 
 int main() {
-    // Start the player with $300.00
-    StoreInventory playerInventory(300.00);
+    StoreInventory store(300.00);
+    Inventory wagon; // Create the player's wagon inventory
     int choice = 0;
 
     std::cout << "Welcome to Independence, Missouri! Before heading out on the Oregon Trail, you need supplies.\n";
 
     while (true) {
-        playerInventory.displayStore();
+        store.displayStore();
         std::cout << "Enter your choice (1-5): ";
 
-        // Input validation for menu selection
         if (!(std::cin >> choice)) {
             std::cout << "\n[!] Invalid input. Please enter a number.\n";
             std::cin.clear();
@@ -24,17 +26,16 @@ int main() {
             continue;
         }
 
-        // Option 5 finishes shopping (4 items + 1 finish option = 5)
         if (choice == 5) {
             std::cout << "\nYou leave the store and head out onto the trail...\n";
             break;
         }
 
         std::string selectedItem = "";
-        if (choice == 1) selectedItem = "Oxen";
-        else if (choice == 2) selectedItem = "Food (lbs)";
-        else if (choice == 3) selectedItem = "Clothing";
-        else if (choice == 4) selectedItem = "Ammunition (box)";
+        if (choice == 1) selectedItem = "Ammunition (box)";
+        else if (choice == 2) selectedItem = "Clothing";
+        else if (choice == 3) selectedItem = "Food (lbs)";
+        else if (choice == 4) selectedItem = "Oxen";
         else {
             std::cout << "\n[!] Invalid choice. Please choose a number between 1 and 5.\n";
             continue;
@@ -43,7 +44,6 @@ int main() {
         int quantity = 0;
         std::cout << "How many " << selectedItem << " would you like to buy? ";
 
-        // Input validation for quantity
         if (!(std::cin >> quantity) || quantity <= 0) {
             std::cout << "\n[!] Please enter a valid positive quantity.\n";
             std::cin.clear();
@@ -51,11 +51,46 @@ int main() {
             continue;
         }
 
-        playerInventory.buyItem(selectedItem, quantity);
+        // Pass 'wagon' into buyItem so purchases go directly into Inventory
+        store.buyItem(selectedItem, quantity, wagon);
     }
 
-    // Show what the player is taking onto the trail
-    playerInventory.displaySummary();
+    store.displaySummary(wagon);
+    Journey trail(2000); // 2000 miles to Oregon
+    EventManager events;
 
+    std::cin.ignore(10000, '\n');
+    std::cout << "\n=== THE JOURNEY BEGINS ===\n";
+    while (!trail.isComplete()) {
+        std::cout << "\n--- Day " << trail.getCurrentDay() << " ---\n";
+        std::cout << "Miles Traveled: " << trail.getMilesTraveled() << " / 2000\n";
+
+        //daily food consumption
+        wagon.removeItem("Food (lbs)", 10);
+
+        // Check if food dropped to 0 or below
+        if (wagon.getCount("Food (lbs)") <= 0) {
+            std::cout << "\n[!] You have run out of food! Your party starves on the trail. GAME OVER.\n";
+            break;
+        }
+        // Trigger daily event
+        int milesToday = events.triggerRandomEvent(wagon, 15);
+
+        //second food check
+        if (wagon.getCount("Food (lbs)") <= 0) {
+            std::cout << "\n[!] You have run out of food! Your party starves on the trail. GAME OVER.\n";
+            break;
+        }
+
+        // Advance 15 miles a day (can be based on Oxen count later)
+        trail.advanceDay(milesToday);
+
+        std::cout << "Press Enter to continue to the next day...";
+        std::cin.get();
+    }
+    // display victory message for player.
+    if (trail.isComplete()) {
+        std::cout << "\nCongratulations! You made it to Oregon!\n";
+    }
     return 0;
 }
