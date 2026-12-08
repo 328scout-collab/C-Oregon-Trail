@@ -12,4 +12,17 @@ add_executable(OregonTrail
         Journey.cpp
         Journey.h
         EventManager.cpp
-        EventManager.h)
+        EventManager.h
+)
+
+add_executable(OregonTrailTests
+        tests.cpp
+        StoreInventory.cpp
+        StoreInventory.h
+        Inventory.cpp
+        Inventory.h
+        Journey.cpp
+        Journey.h
+        EventManager.cpp
+        EventManager.h
+)
