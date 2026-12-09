@@ -31,6 +31,29 @@ Primary / Tested: Windows 10 / Windows 11 (x64)
 
 - MinGW-w64 GCC (compiler)
 
+# Build and Rum Commands
+
+   1. Clone Respository
+      
+        git clone https://github.com/328scout-collab/C-Oregon-Trail
+      
+        cd OregonTrail
+
+   2. Build
+      
+        cmake -B build
+
+        cmake --build build
+
+         If a CMake version error is encountered than a newer CMake version can be installed. To avoid new installations change cmake_minimum_required(VERSION 4.3) in CMakeLists.txt to cmake_minimum_required(VERSION 3.20). This still functions identically
+
+   3. Run Program
+
+         For Windows/Command Prompt: .\build\OregonTrail.exe
+
+   4. Run Tests
+     
+         For Windows/Command Prompt: .\build\OregonTrailTests.exe
 
 # How to Use the Program
 1. General Store Phase:
