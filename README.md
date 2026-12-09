@@ -6,6 +6,32 @@ This program is a C++ text-based game playedinside the console. The game is play
 # Supported Operating Systems
 Primary / Tested: Windows 10 / Windows 11 (x64)
 
+# Dependencies & Installation Steps
+   This project only uses the standard C++20 Library. No external libraries are required for this project
+      <iostream>
+
+      <iomanip>
+
+      <map>
+
+      <string>
+
+      <random>
+
+      <chrono>
+
+      <cassert>
+
+   Clion IDE
+      Install JetBrains Clion (includes bundled CMake, Ninja, and MinGW-w64 GCC) https://www.jetbrains.com/clion/
+# Build Tools Required
+- Git
+
+- CMake
+
+- MinGW-w64 GCC (compiler)
+
+
 # How to Use the Program
 1. General Store Phase:
    You start with $300.00. Enter a menu number (1–4) to select an item:
@@ -18,9 +44,21 @@ Primary / Tested: Windows 10 / Windows 11 (x64)
    
     4 – Oxen ($40.00 each)
 
-After selection, enter a positive whole number for the quantity you want to buy. Once purchases are complete enter 5 to complete shopping. When complete your total wagon inventory will appear.
+   After selection, enter a positive whole number for the quantity you want to buy. Once purchases are complete enter 5 to     complete shopping. When complete your total wagon inventory will appear.
 
 2. Journey Phase:
+
+   Each day displays your current day number and distance traveled (X / 2000 miles).
+
+   Your party automatically consumes 10 lbs of food, rolls a random daily trail event, and advances miles based on your        oxen count and event modifiers.
+
+   Press Enter when prompted to advance to the next day.
+
+3. Win/Loss Conditions
+   
+   Victory: Reach 2,000 miles traveled.
+
+   Game Over: Food drops to 0 lbs or below at any point on the trail.
 
 # Limitations
 Simplified game mechanics. Such as no hunting or party management in the game.
