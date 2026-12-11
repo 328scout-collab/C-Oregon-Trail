@@ -10,7 +10,7 @@ EventManager::EventManager() {
     rng.seed(std::chrono::system_clock::now().time_since_epoch().count());
 }
 
-int EventManager::triggerRandomEvent(Inventory& wagon, int baseSpeed) {
+int EventManager::triggerRandomEvent(Inventory& wagon, int baseSpeed, bool& frozeToDeath) {
     int roll = rng() % 5; // 0 to 4
     int actualSpeed = baseSpeed;
 
@@ -25,6 +25,13 @@ int EventManager::triggerRandomEvent(Inventory& wagon, int baseSpeed) {
         wagon.removeItem("Food (lbs)", 5);
     } else if (roll == 4) {
         std::cout << "\n[Event] Extreme cold weather occurs\n";
+        if (wagon.removeItem("Clothing", 1)) {
+            std::cout << "You used 1 set of clothes to survive the freezing night.\n";
+        } else {
+            std::cout << "You had no clothes to stay warm and froze to death!\n";
+            frozeToDeath = true;
+            return 0;
+        }
     } else {
         std::cout << "\n[Event] The weather is clear and travel is smooth.\n";
     }

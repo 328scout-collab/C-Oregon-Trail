@@ -73,8 +73,17 @@ int main() {
             std::cout << "\n[!] You have run out of food! Your party starves on the trail. GAME OVER.\n";
             break;
         }
+        // Calculate daily base speed based on Oxen count
+        int oxenCount = wagon.getCount("Oxen");
+        int baseSpeed = (oxenCount > 0) ? (10 + oxenCount * 5) : 5;
+
+        bool frozeToDeath = false;
         // Trigger daily event
-        int milesToday = events.triggerRandomEvent(wagon, 15);
+        int milesToday = events.triggerRandomEvent(wagon, baseSpeed, frozeToDeath);
+        if (frozeToDeath) {
+            std::cout << "\n[!] You had no clothing for the extreme cold and froze to death. GAME OVER.\n";
+            break;
+        }
 
         //second food check
         if (wagon.getCount("Food (lbs)") <= 0) {

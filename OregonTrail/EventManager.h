@@ -14,7 +14,7 @@ private:
 
 public:
     EventManager();
-    int triggerRandomEvent(Inventory& wagon, int baseSpeed);
+    int triggerRandomEvent(Inventory& wagon, int baseSpeed, bool& frozeToDeath);
 };
 
 #endif
